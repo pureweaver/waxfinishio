@@ -58,6 +58,29 @@ void sort_small() {
     (void)values[0];
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -70,8 +93,11 @@ int main() {
     greatest_divisor();
     merge_text();
     sort_small();
+    text_contains();
+    divisor_count();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
