@@ -95,6 +95,28 @@ void sum_evens() {
     (void)acc;
 }
 
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -111,8 +133,11 @@ int main() {
     divisor_count();
     integer_sqrt();
     sum_evens();
+    fibonacci_sum();
+    vector_reverse();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
