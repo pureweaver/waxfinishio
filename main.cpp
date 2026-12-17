@@ -81,6 +81,20 @@ void divisor_count() {
     (void)count;
 }
 
+void integer_sqrt() {
+    int n = 50;
+    int root = 0;
+    while ((root + 1) * (root + 1) <= n) root += 1;
+    (void)root;
+}
+
+void sum_evens() {
+    int values[5] = {2, 4, 6, 8, 10};
+    int acc = 0;
+    for (int i = 0; i < 5; ++i) acc += values[i];
+    (void)acc;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -95,8 +109,11 @@ int main() {
     sort_small();
     text_contains();
     divisor_count();
+    integer_sqrt();
+    sum_evens();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
