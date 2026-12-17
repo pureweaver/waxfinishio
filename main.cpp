@@ -117,6 +117,19 @@ void vector_reverse() {
     (void)rev;
 }
 
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -135,8 +148,11 @@ int main() {
     sum_evens();
     fibonacci_sum();
     vector_reverse();
+    midpoint_value();
+    leading_zeros();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
