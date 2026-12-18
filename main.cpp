@@ -130,6 +130,19 @@ void leading_zeros() {
     (void)zeros;
 }
 
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}
+
+void binomial_small() {
+    int n = 6, k = 2;
+    int result = 1;
+    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -150,8 +163,11 @@ int main() {
     vector_reverse();
     midpoint_value();
     leading_zeros();
+    is_even();
+    binomial_small();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
