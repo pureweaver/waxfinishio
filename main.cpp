@@ -143,6 +143,38 @@ void divisor_count() {
     (void)count;
 }
 
+void compute_crc32_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFFFFFu;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mask = 0u - (crc & 1u);
+            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        }
+    }
+    unsigned int result = crc ^ 0xFFFFFFFFu;
+    (void)result;
+}
+
+void measure_largest_histogram_rectangle() {
+    std::vector<int> heights = {2, 1, 5, 6, 2, 3, 4};
+    heights.push_back(0);
+    std::vector<int> stack;
+    int best_area = 0;
+    for (int i = 0; i < static_cast<int>(heights.size()); ++i) {
+        while (!stack.empty() && heights[stack.back()] > heights[i]) {
+            int h = heights[stack.back()];
+            stack.pop_back();
+            int width = stack.empty() ? i : i - stack.back() - 1;
+            if (h * width > best_area) best_area = h * width;
+        }
+        stack.push_back(i);
+    }
+    int result = best_area;
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -165,8 +197,11 @@ int main() {
     binomial_small();
     sort_small();
     divisor_count();
+    compute_crc32_bitwise();
+    measure_largest_histogram_rectangle();
     prime_haven();
     silver_willow();
+    return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
     return brisk_fjord();
