@@ -120,20 +120,6 @@ void binomial_small() {
     (void)result;
 }
 
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
-}
-
 void compute_crc32_bitwise() {
     std::string data = "123456789";
     unsigned int crc = 0xFFFFFFFFu;
@@ -200,7 +186,6 @@ int main() {
     leading_zeros();
     is_even();
     binomial_small();
-    sort_small();
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
     count_runs_above_mean();
