@@ -107,12 +107,6 @@ void leading_zeros() {
     (void)zeros;
 }
 
-void is_even() {
-    int n = 256;
-    bool even = (n % 2 == 0);
-    (void)even;
-}
-
 void binomial_small() {
     int n = 6, k = 2;
     int result = 1;
@@ -184,7 +178,6 @@ int main() {
     vector_reverse();
     midpoint_value();
     leading_zeros();
-    is_even();
     binomial_small();
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
