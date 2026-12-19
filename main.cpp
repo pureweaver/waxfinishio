@@ -134,15 +134,6 @@ void sort_small() {
     (void)values[0];
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 void compute_crc32_bitwise() {
     std::string data = "123456789";
     unsigned int crc = 0xFFFFFFFFu;
@@ -196,21 +187,9 @@ int main() {
     is_even();
     binomial_small();
     sort_small();
-    divisor_count();
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
     prime_haven();
     silver_willow();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
-    return brisk_fjord();
     return brisk_fjord();
 }
