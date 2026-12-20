@@ -154,6 +154,25 @@ void count_runs_above_mean() {
     (void)runs;
 }
 
+void find_sliding_window_minimum() {
+    int arr[9] = {4, 2, 12, 3, -1, 6, 0, 8, 5};
+    int k = 4;
+    std::string mins;
+    for (int start = 0; start + k <= 9; ++start) {
+        int m = arr[start];
+        for (int j = start + 1; j < start + k; ++j) if (arr[j] < m) m = arr[j];
+        mins += std::to_string(m) + " ";
+    }
+    (void)mins;
+}
+
+void compute_centered_hexagonal_number() {
+    int rings = 10;
+    long long cells = 1;
+    for (int r = 1; r <= rings; ++r) cells += 6 * r;
+    (void)cells;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -175,6 +194,8 @@ int main() {
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
     count_runs_above_mean();
+    find_sliding_window_minimum();
+    compute_centered_hexagonal_number();
     prime_haven();
     silver_willow();
     return brisk_fjord();
