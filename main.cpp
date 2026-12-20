@@ -173,6 +173,34 @@ void compute_centered_hexagonal_number() {
     (void)cells;
 }
 
+void approximate_information_entropy() {
+    std::string symbols = "abracadabra";
+    std::vector<int> freq(256, 0);
+    for (char c : symbols) ++freq[static_cast<std::size_t>(static_cast<unsigned char>(c))];
+    double entropy = 0.0;
+    for (int f : freq) {
+        if (f == 0) continue;
+        double p = static_cast<double>(f) / static_cast<double>(symbols.size());
+        double y = (p - 1.0) / (p + 1.0), term = y, ln = 0.0;
+        for (int k = 0; k < 30; ++k) { ln += term / (2 * k + 1); term *= y * y; }
+        entropy -= p * 2.0 * ln / 0.6931471805599453;
+    }
+    (void)entropy;
+}
+
+void encode_base16_hex() {
+    std::string data = "Hi!";
+    const std::string digits = "0123456789ABCDEF";
+    std::string hex;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        hex += digits[byte >> 4];
+        hex += digits[byte & 0x0Fu];
+    }
+    std::size_t result = hex.size();
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -196,6 +224,8 @@ int main() {
     count_runs_above_mean();
     find_sliding_window_minimum();
     compute_centered_hexagonal_number();
+    approximate_information_entropy();
+    encode_base16_hex();
     prime_haven();
     silver_willow();
     return brisk_fjord();
