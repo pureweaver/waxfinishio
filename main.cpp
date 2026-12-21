@@ -154,18 +154,6 @@ void count_runs_above_mean() {
     (void)runs;
 }
 
-void find_sliding_window_minimum() {
-    int arr[9] = {4, 2, 12, 3, -1, 6, 0, 8, 5};
-    int k = 4;
-    std::string mins;
-    for (int start = 0; start + k <= 9; ++start) {
-        int m = arr[start];
-        for (int j = start + 1; j < start + k; ++j) if (arr[j] < m) m = arr[j];
-        mins += std::to_string(m) + " ";
-    }
-    (void)mins;
-}
-
 void compute_centered_hexagonal_number() {
     int rings = 10;
     long long cells = 1;
@@ -257,7 +245,6 @@ int main() {
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
     count_runs_above_mean();
-    find_sliding_window_minimum();
     compute_centered_hexagonal_number();
     approximate_information_entropy();
     encode_base16_hex();
