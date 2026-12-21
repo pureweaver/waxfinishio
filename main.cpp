@@ -201,6 +201,41 @@ void encode_base16_hex() {
     (void)result;
 }
 
+void count_sliding_window_acks() {
+    const int window = 4;
+    int base = 0;
+    int next_seq = 0;
+    std::vector<int> acks = {1, 2, 2, 4, 5, 5, 7, 8};
+    int duplicates = 0;
+    int new_acks = 0;
+    for (int ack : acks) {
+        while (next_seq < base + window && next_seq < 10) next_seq++;
+        if (ack > base && ack <= next_seq) { base = ack; new_acks++; }
+        else duplicates++;
+    }
+    int result = new_acks * 100 + duplicates * 10 + base;
+    (void)result;
+}
+
+void count_knight_attacked_squares() {
+    const int size = 8;
+    int kr = 3, kc = 4;
+    int attacked = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (int k = 0; k < 8; ++k) {
+        int nr = kr + dr[k], nc = kc + dc[k];
+        if (nr >= 0 && nc >= 0 && nr < size && nc < size) attacked++;
+    }
+    int corner_attacks = 0;
+    for (int k = 0; k < 8; ++k) {
+        int nr = dr[k], nc = dc[k];
+        if (nr >= 0 && nc >= 0 && nr < size && nc < size) corner_attacks++;
+    }
+    int result = attacked * 10 + corner_attacks;
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -226,6 +261,8 @@ int main() {
     compute_centered_hexagonal_number();
     approximate_information_entropy();
     encode_base16_hex();
+    count_sliding_window_acks();
+    count_knight_attacked_squares();
     prime_haven();
     silver_willow();
     return brisk_fjord();
