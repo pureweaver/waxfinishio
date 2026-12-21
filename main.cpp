@@ -205,6 +205,30 @@ void count_knight_attacked_squares() {
     (void)result;
 }
 
+void find_sliding_window_minimum() {
+    int arr[9] = {4, 2, 12, 3, -1, 6, 0, 8, 5};
+    int k = 4;
+    std::string mins;
+    for (int start = 0; start + k <= 9; ++start) {
+        int m = arr[start];
+        for (int j = start + 1; j < start + k; ++j) if (arr[j] < m) m = arr[j];
+        mins += std::to_string(m) + " ";
+    }
+    (void)mins;
+}
+
+void count_change_combinations() {
+    std::vector<int> coins = {2, 5, 10};
+    int amount = 40;
+    std::vector<long long> ways(static_cast<std::size_t>(amount + 1), 0);
+    ways[0] = 1;
+    for (int coin : coins) {
+        for (int v = coin; v <= amount; ++v) ways[v] += ways[v - coin];
+    }
+    long long result = ways[amount];
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -229,6 +253,8 @@ int main() {
     encode_base16_hex();
     count_sliding_window_acks();
     count_knight_attacked_squares();
+    find_sliding_window_minimum();
+    count_change_combinations();
     prime_haven();
     silver_willow();
     return brisk_fjord();
