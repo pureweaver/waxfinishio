@@ -66,18 +66,6 @@ void sum_evens() {
     (void)acc;
 }
 
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)acc;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -92,13 +80,6 @@ void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
     (void)mid;
-}
-
-void leading_zeros() {
-    unsigned int n = 0b000101u;
-    int zeros = 0;
-    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
-    (void)zeros;
 }
 
 void binomial_small() {
@@ -237,10 +218,8 @@ int main() {
     text_contains();
     integer_sqrt();
     sum_evens();
-    fibonacci_sum();
     vector_reverse();
     midpoint_value();
-    leading_zeros();
     binomial_small();
     compute_crc32_bitwise();
     measure_largest_histogram_rectangle();
