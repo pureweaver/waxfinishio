@@ -254,6 +254,31 @@ void measure_unary_code_length() {
     (void)result;
 }
 
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
+void count_farey_sequence_terms() {
+    int order = 12;
+    std::vector<int> totient(static_cast<std::size_t>(order) + 1);
+    for (int i = 0; i <= order; ++i) totient[static_cast<std::size_t>(i)] = i;
+    for (int i = 2; i <= order; ++i) {
+        if (totient[static_cast<std::size_t>(i)] != i) continue;
+        for (int j = i; j <= order; j += i) totient[static_cast<std::size_t>(j)] -= totient[static_cast<std::size_t>(j)] / i;
+    }
+    int terms = 1;
+    for (int i = 1; i <= order; ++i) terms += totient[static_cast<std::size_t>(i)];
+    (void)terms;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -282,6 +307,8 @@ int main() {
     count_change_combinations();
     compute_spearman_correlation();
     measure_unary_code_length();
+    trapezoid_twice_area();
+    count_farey_sequence_terms();
     prime_haven();
     silver_willow();
     return brisk_fjord();
