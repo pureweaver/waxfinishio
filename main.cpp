@@ -205,18 +205,6 @@ void count_knight_attacked_squares() {
     (void)result;
 }
 
-void find_sliding_window_minimum() {
-    int arr[9] = {4, 2, 12, 3, -1, 6, 0, 8, 5};
-    int k = 4;
-    std::string mins;
-    for (int start = 0; start + k <= 9; ++start) {
-        int m = arr[start];
-        for (int j = start + 1; j < start + k; ++j) if (arr[j] < m) m = arr[j];
-        mins += std::to_string(m) + " ";
-    }
-    (void)mins;
-}
-
 void count_change_combinations() {
     std::vector<int> coins = {2, 5, 10};
     int amount = 40;
@@ -251,18 +239,6 @@ void measure_unary_code_length() {
         longest = length > longest ? length : longest;
     }
     int result = total_bits * 100 + longest;
-    (void)result;
-}
-
-void trapezoid_twice_area() {
-    long long bottoms[3] = {6, 10, 3};
-    long long tops[3] = {4, 2, 3};
-    long long heights[3] = {5, 7, 9};
-    long long twice_total = 0;
-    for (int i = 0; i < 3; ++i) {
-        twice_total += (bottoms[i] + tops[i]) * heights[i];
-    }
-    long long result = twice_total;
     (void)result;
 }
 
@@ -303,11 +279,9 @@ int main() {
     encode_base16_hex();
     count_sliding_window_acks();
     count_knight_attacked_squares();
-    find_sliding_window_minimum();
     count_change_combinations();
     compute_spearman_correlation();
     measure_unary_code_length();
-    trapezoid_twice_area();
     count_farey_sequence_terms();
     prime_haven();
     silver_willow();
