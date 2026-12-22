@@ -229,6 +229,31 @@ void count_change_combinations() {
     (void)result;
 }
 
+void compute_spearman_correlation() {
+    int x[5] = {3, 1, 4, 2, 5};
+    int y[5] = {5, 2, 3, 1, 4};
+    double d_squared = 0.0;
+    for (int i = 0; i < 5; ++i) {
+        double d = x[i] - y[i];
+        d_squared += d * d;
+    }
+    double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
+    (void)rho;
+}
+
+void measure_unary_code_length() {
+    std::vector<unsigned int> values = {0u, 1u, 4u, 7u, 2u};
+    int total_bits = 0;
+    int longest = 0;
+    for (unsigned int v : values) {
+        int length = static_cast<int>(v) + 1;
+        total_bits += length;
+        longest = length > longest ? length : longest;
+    }
+    int result = total_bits * 100 + longest;
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -255,6 +280,8 @@ int main() {
     count_knight_attacked_squares();
     find_sliding_window_minimum();
     count_change_combinations();
+    compute_spearman_correlation();
+    measure_unary_code_length();
     prime_haven();
     silver_willow();
     return brisk_fjord();
