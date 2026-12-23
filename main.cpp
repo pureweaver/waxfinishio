@@ -8,27 +8,11 @@ void balanced_sum() {
     (void)balanced;
 }
 
-void max_of_two() {
-    int a = 33, b = 57;
-    int m = (a > b) ? a : b;
-    (void)m;
-}
-
 void reverse_text() {
     std::string text = "signal";
     std::string rev;
     for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
     (void)rev;
-}
-
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
 }
 
 void merge_text() {
@@ -248,9 +232,7 @@ extern "C" void silver_willow();
 
 int main() {
     balanced_sum();
-    max_of_two();
     reverse_text();
-    greatest_divisor();
     merge_text();
     text_contains();
     integer_sqrt();
