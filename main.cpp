@@ -226,6 +226,30 @@ void measure_unary_code_length() {
     (void)result;
 }
 
+void find_sliding_window_minimum() {
+    int arr[9] = {4, 2, 12, 3, -1, 6, 0, 8, 5};
+    int k = 4;
+    std::string mins;
+    for (int start = 0; start + k <= 9; ++start) {
+        int m = arr[start];
+        for (int j = start + 1; j < start + k; ++j) if (arr[j] < m) m = arr[j];
+        mins += std::to_string(m) + " ";
+    }
+    (void)mins;
+}
+
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
 extern "C" int brisk_fjord();
 extern "C" void prime_haven();
 extern "C" void silver_willow();
@@ -251,6 +275,8 @@ int main() {
     count_change_combinations();
     compute_spearman_correlation();
     measure_unary_code_length();
+    find_sliding_window_minimum();
+    trapezoid_twice_area();
     prime_haven();
     silver_willow();
     return brisk_fjord();
